@@ -91,7 +91,9 @@ services:
       restart_policy:
         condition: on-failure
         delay: 5s
-        max_attempts: 3
+        {% if netbox_restart_max_attempts | int > 0 %}
+        max_attempts: {{ netbox_restart_max_attempts | int }}
+        {% endif %}
         window: 120s
       {% if netbox_resources_limits %}
       resources:
@@ -136,7 +138,9 @@ services:
       restart_policy:
         condition: on-failure
         delay: 5s
-        max_attempts: 3
+        {% if netbox_restart_max_attempts | int > 0 %}
+        max_attempts: {{ netbox_restart_max_attempts | int }}
+        {% endif %}
         window: 120s
       {% if netbox_resources_limits %}
       resources:

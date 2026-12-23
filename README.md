@@ -128,6 +128,7 @@ Configuration and installation options are made available as variables. Some of 
 | `netbox_healthcheck_timeout`      | `3s`                      | Netbox container healthcheck timeout                |
 | `netbox_compose_async_timeout`    | `1800`                    | Seconds Ansible waits for `docker compose up` (image build, pulls and migrations included) |
 | `netbox_compose_poll_interval`    | `10`                      | Seconds between Ansible polls of `docker compose up` |
+| `netbox_restart_max_attempts`     | `3`                       | Restarts after the netbox and netbox-worker containers exit with an error before Docker leaves them stopped; `0` restarts them after every crash |
 
 Some additional variables are available for advanced configuration. Please refer to the [defaults/main.yml](defaults/main.yml) file for a complete list.
 
