@@ -173,6 +173,11 @@ netbox_extra_networks: {} # Additional top-level networks to include in the dock
 # Resources limits
 netbox_resources_limits: {}
 
+# How many times Docker restarts the netbox and netbox-worker containers after
+# they exit with an error before leaving them stopped. 0 removes the limit, so
+# they are restarted after every crash.
+netbox_restart_max_attempts: 3
+
 # Compose-up async budget. Bumped above 10 min when first-boot includes a custom
 # image build, large image pulls, or fresh-DB migrations.
 netbox_compose_async_timeout: 1800 # Wallclock seconds Ansible waits for `docker compose up` to finish
